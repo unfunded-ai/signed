@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signed · boing.land</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/signed.css">
+</head>
+<body class="app app-signed">
+<main>
+<section class="sg-make" id="make">
+ <div class="sg-head">
+  <h2>Make yours</h2>
+  <p class="big">Fill in the facts. Watch it appear.</p>
+  <p>The certificate <span class="sg-wide">on the right</span><span class="sg-narrow">below</span> changes as you type. When it looks right, download the PDF.</p>
+ </div>
+ <div class="cert-make__grid">
+  <form class="cert-form" data-cert-form novalidate>
+   <fieldset class="cert-set">
+    <legend>The artwork</legend>
+    <label class="cert-field cert-field--wide"><span>Title</span><input type="text" name="work" maxlength="160" autocomplete="off" placeholder="Red Line at Midnight"></label>
+    <label class="cert-field"><span>Year</span><input type="text" name="year" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="2026"></label>
+    <label class="cert-field"><span>Inventory number, optional</span><input type="text" name="inventory" maxlength="60" autocomplete="off"></label>
+    <label class="cert-field"><span>Medium</span><input type="text" name="medium" maxlength="160" autocomplete="off" placeholder="Oil on canvas"></label>
+    <label class="cert-field"><span>Materials, optional</span><input type="text" name="materials" maxlength="160" autocomplete="off" placeholder="Canvas"></label>
+    <div class="cert-size">
+     <label class="cert-field"><span>Height</span><input type="text" name="h" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="68"></label>
+     <label class="cert-field"><span>Width</span><input type="text" name="w" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="48"></label>
+     <label class="cert-field"><span>Depth, optional</span><input type="text" name="d" inputmode="decimal" maxlength="12" autocomplete="off"></label>
+     <label class="cert-field"><span>Unit</span><select name="unit"><option value="in">in</option><option value="cm">cm</option></select></label>
+    </div>
+    <div class="cert-field cert-field--wide">
+     <span>Photograph</span>
+     <div class="cert-photo">
+      <img src="sample.webp" alt="" width="64" height="90" data-cert-thumb>
+      <div class="cert-photo__text"><b data-cert-photo-name>No photograph yet</b><span>The front of the work, straight on. JPEG or PNG.</span></div>
+      <label class="cert-photo__btn"><span data-cert-photo-label>Add photograph</span><input type="file" accept="image/jpeg,image/png,image/webp" data-cert-photo></label>
+     </div>
+    </div>
+   </fieldset>
+   <fieldset class="cert-set">
+    <legend>The artist</legend>
+    <label class="cert-field"><span>Your name</span><input type="text" name="artist" maxlength="120" autocomplete="name" placeholder="Alex Rowan"></label>
+    <label class="cert-field"><span>Studio name, optional</span><input type="text" name="studio" maxlength="120" autocomplete="organization" placeholder="Alex Rowan Studio"></label>
+    <label class="cert-field cert-field--wide"><span>Website, optional</span><input type="text" name="web" maxlength="160" autocomplete="off" inputmode="url" placeholder="alexrowan.museum.studio"></label>
+    <label class="cert-field"><span>City, optional</span><input type="text" name="city" maxlength="80" autocomplete="address-level2" placeholder="Los Angeles"></label>
+    <label class="cert-field"><span>Date</span><input type="text" name="date" maxlength="40" autocomplete="off" placeholder="May 4, 2026"></label>
+    <div class="cert-toggles">
+     <fieldset class="cert-toggle">
+      <legend>Paper size</legend>
+      <div><button type="button" aria-pressed="true" data-cert-paper="letter">US Letter</button><button type="button" aria-pressed="false" data-cert-paper="a4">A4</button></div>
+     </fieldset>
+     <fieldset class="cert-toggle">
+      <legend>Orientation</legend>
+      <div><button type="button" aria-pressed="true" data-cert-orient="portrait">Portrait</button><button type="button" aria-pressed="false" data-cert-orient="landscape">Landscape</button></div>
+     </fieldset>
+    </div>
+   </fieldset>
+   <div class="cert-get" data-cert-step="ready">
+    <div class="cert-get__panel cert-get__panel--ready">
+     <div class="sg-go"><button type="button" class="btn" data-cert-download>Download the PDF</button><p>Free. No account. Nothing you type or add leaves your computer.</p></div>
+    </div>
+    <div class="cert-get__panel cert-get__panel--done">
+     <p class="cert-get__title">Your certificate is downloading.</p>
+     <p class="cert-get__text">Print it, sign it by hand, and send it with the work.</p>
+     <div class="sg-go"><button type="button" class="btn" data-cert-again>Make another certificate</button></div>
+    </div>
+    <p class="cert-get__msg" role="alert" data-cert-msg></p>
+   </div>
+  </form>
+  <div class="cert-preview-col">
+   <p class="cert-preview-label">Live preview · <span data-cert-preview-label>US Letter · Portrait</span></p>
+   <div class="cert-preview" role="img" aria-label="Preview of your certificate" data-cert-preview-box>
+    <div class="cert-fit" data-cert-fit></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<script>var MSW_CERT = {"sample":{"work":"Red Line at Midnight","year":"2026","inventory":"","medium":"Oil on canvas","materials":"Canvas","h":"68","w":"48","d":"","unit":"in","artist":"Alex Rowan","studio":"Alex Rowan Studio","web":"alexrowan.museum.studio","city":"Los Angeles","date":"May 4, 2026","image":"sample.webp"}};</script>
+<script src="jspdf.umd.min.js" defer></script>
+<script src="signed.js" defer></script>
+</body>
+</html>
