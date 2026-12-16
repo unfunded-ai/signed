@@ -14,10 +14,10 @@
  <div class="sg-head">
   <h2>Make yours</h2>
   <p class="big">Fill in the facts. Watch it appear.</p>
-  <p>The certificate <span class="sg-wide">on the right</span><span class="sg-narrow">below</span> changes as you type. When it looks right, download the PDF.</p>
+  <p>The certificate <span class="sg-wide">on the right</span><span class="sg-narrow">below</span> changes as you type. When it looks right, print it or download the PDF.</p>
  </div>
  <div class="cert-make__grid">
-  <form class="cert-form" data-cert-form novalidate>
+  <form class="cert-form" data-cert-form autocomplete="off" novalidate>
    <fieldset class="cert-set">
     <legend>The artwork</legend>
     <label class="cert-field cert-field--wide"><span>Title</span><input type="text" name="work" maxlength="160" autocomplete="off" placeholder="Red Line at Midnight"></label>
@@ -29,7 +29,7 @@
      <label class="cert-field"><span>Height</span><input type="text" name="h" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="68"></label>
      <label class="cert-field"><span>Width</span><input type="text" name="w" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="48"></label>
      <label class="cert-field"><span>Depth, optional</span><input type="text" name="d" inputmode="decimal" maxlength="12" autocomplete="off"></label>
-     <label class="cert-field"><span>Unit</span><select name="unit"><option value="in">in</option><option value="cm">cm</option></select></label>
+     <label class="cert-field"><span>Unit</span><select name="unit" autocomplete="off"><option value="in">in</option><option value="cm">cm</option></select></label>
     </div>
     <div class="cert-field cert-field--wide">
      <span>Photograph</span>
@@ -42,10 +42,10 @@
    </fieldset>
    <fieldset class="cert-set">
     <legend>The artist</legend>
-    <label class="cert-field"><span>Your name</span><input type="text" name="artist" maxlength="120" autocomplete="name" placeholder="Alex Rowan"></label>
-    <label class="cert-field"><span>Studio name, optional</span><input type="text" name="studio" maxlength="120" autocomplete="organization" placeholder="Alex Rowan Studio"></label>
+    <label class="cert-field"><span>Your name</span><input type="text" name="artist" maxlength="120" autocomplete="off" placeholder="Alex Rowan"></label>
+    <label class="cert-field"><span>Studio name, optional</span><input type="text" name="studio" maxlength="120" autocomplete="off" placeholder="Alex Rowan Studio"></label>
     <label class="cert-field cert-field--wide"><span>Website, optional</span><input type="text" name="web" maxlength="160" autocomplete="off" inputmode="url" placeholder="alexrowan.museum.studio"></label>
-    <label class="cert-field"><span>City, optional</span><input type="text" name="city" maxlength="80" autocomplete="address-level2" placeholder="Los Angeles"></label>
+    <label class="cert-field"><span>City, optional</span><input type="text" name="city" maxlength="80" autocomplete="off" placeholder="Los Angeles"></label>
     <label class="cert-field"><span>Date</span><input type="text" name="date" maxlength="40" autocomplete="off" placeholder="May 4, 2026"></label>
     <div class="cert-toggles">
      <fieldset class="cert-toggle">
@@ -59,13 +59,17 @@
     </div>
    </fieldset>
    <div class="cert-get" data-cert-step="ready">
-    <div class="cert-get__panel cert-get__panel--ready">
-     <div class="sg-go"><button type="button" class="btn" data-cert-download>Download the PDF</button><p>Free. No account. Nothing you type or add leaves your computer.</p></div>
+    <div class="cert-output">
+     <div class="sg-go sg-output"><div class="sg-actions"><button type="button" class="btn" data-cert-download>Download the PDF</button><button type="button" class="print-now" data-cert-print><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7h-3M6 14h12v7H6zM17 11h1"/></svg>Print now</button></div><p>No account needed. Signed makes the certificate on this device.</p></div>
     </div>
     <div class="cert-get__panel cert-get__panel--done">
      <p class="cert-get__title">Your certificate is downloading.</p>
-     <p class="cert-get__text">Print it, sign it by hand, and send it with the work.</p>
+     <p class="cert-get__text">Print it and sign it by hand. Making another keeps your artist details and date.</p>
      <div class="sg-go"><button type="button" class="btn" data-cert-again>Make another certificate</button></div>
+    </div>
+    <div class="sg-go">
+     <button type="button" class="cert-finish" data-cert-finish>Finish and clear</button>
+     <p role="status" data-cert-status>Clears this form and preview. Downloaded PDFs stay on your device.</p>
     </div>
     <p class="cert-get__msg" role="alert" data-cert-msg></p>
    </div>
@@ -81,6 +85,7 @@
 </main>
 <script>var MSW_CERT = {"sample":{"work":"Red Line at Midnight","year":"2026","inventory":"","medium":"Oil on canvas","materials":"Canvas","h":"68","w":"48","d":"","unit":"in","artist":"Alex Rowan","studio":"Alex Rowan Studio","web":"alexrowan.museum.studio","city":"Los Angeles","date":"May 4, 2026","image":"sample.webp"}};</script>
 <script src="jspdf.umd.min.js" defer></script>
+<script src="assets/print.js" defer></script>
 <script src="signed.js" defer></script>
 </body>
 </html>

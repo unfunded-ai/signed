@@ -10,7 +10,7 @@
 
 A collector who buys an original expects a certificate. Most artists make one in a word processor, retype the facts every time, and end up with something that does not look like it came from a serious studio. Templates online ask for an account, add a watermark, or want a subscription.
 
-**Signed makes one clean, classic certificate.** The photograph of the work, title, year, medium, size, your name and a line for your signature. Letter or A4, upright or lying down. You type the facts, add a photograph, download the PDF and sign it by hand.
+**Signed makes one clean, classic certificate.** The photograph of the work, title, year, medium, size, your name and a line for your signature. Letter or A4, upright or lying down. Type the facts, add a photograph, print the certificate and sign it by hand.
 
 It is drawn in your own browser, so nothing you type or add ever leaves your computer.
 
@@ -25,13 +25,20 @@ It is drawn in your own browser, so nothing you type or add ever leaves your com
 
 ## Use it
 
-At [boing.land/signed](https://boing.land/signed/), or from this folder: download it (green **Code** button, then **Download ZIP**), unzip, and double-click `index.html`. It works offline.
+Open [Signed](https://boing.land/signed/). To use it offline, choose **Code**, then **Download ZIP**. Unzip the folder and open `index.html`. Keep the files together.
 
-Step by step: [boing.land/signed/setup](https://boing.land/signed/setup/).
+1. Fill in the artwork and artist details. Choose **Add photograph** and select a JPEG, PNG or WebP image.
+2. Choose **US Letter** or **A4**, then **Portrait** or **Landscape**. Check the preview.
+3. Choose **Print now** to open the print window or **Download the PDF** to keep a copy. Sign your printed certificate by hand.
+4. After downloading, choose **Make another certificate** to keep your artist details and date for the next work.
+
+Download any copies you want before leaving or reloading the page. On a shared computer, choose **Finish and clear** to clear your details and photograph from Signed. The original photograph and downloaded PDFs remain on the device.
+
+See the [illustrated guide](https://boing.land/signed/setup/).
 
 ## What is here
 
-`index.html` is the certificate maker on its own. `signed.js` draws the live preview and the PDF, with [jsPDF](https://github.com/parallax/jsPDF) (MIT). `assets/` and `fonts/` are the boing.land styles and typefaces.
+`index.html` is the certificate maker on its own. `signed.js` draws the live preview and the PDF, with [jsPDF](https://github.com/parallax/jsPDF) (MIT). `assets/` and `fonts/` are the boing.land styles and typefaces. `assets/print.js` prepares the same certificate for printing.
 
 ---
 

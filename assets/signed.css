@@ -1,3 +1,4 @@
+@import url("print-buttons.css");
 .app-signed{--accent:#2443C7}
 .app-signed .app-top h1{--tw:4.32}
 .app-signed .btn::before{background:var(--accent);box-shadow:0 0 0 3px rgba(36,67,199,.22)}
@@ -48,6 +49,10 @@
 .cert-get__text{margin:0;font-size:17px;line-height:1.5;color:#515154}
 .cert-get__msg{margin:0;font-size:15px;line-height:1.5;color:var(--red)}
 .cert-get__msg:empty{display:none}
+.cert-make__grid.is-clearing{visibility:hidden}
+.cert-finish{font:inherit;font-size:15px;font-weight:600;color:var(--ink);border:0;background:#E8E8ED;border-radius:12px;padding:0 16px;min-height:44px;cursor:pointer;flex:none}
+.cert-finish:focus-visible{outline:3px solid rgba(36,67,199,.35);outline-offset:2px}
+@media (hover:hover){.cert-finish:hover{background:#DADAE0}}
 .cert-preview-col{position:sticky;top:24px}
 .cert-preview-label{font-size:14px;font-weight:500;color:#515154}
 .cert-preview{margin-top:8px;height:780px;box-sizing:border-box;background:#E8E8ED;border-radius:28px;padding:36px;display:flex;justify-content:center;align-items:center;overflow:hidden}
@@ -134,3 +139,6 @@
 @media (max-width:700px){
  .app-signed main>.sg-hero{width:min(calc(100% - 40px),340px);margin-bottom:10px}
 }
+.sg-go.sg-output{flex-direction:column;align-items:stretch;gap:12px}
+.sg-output p{max-width:none}
+@media(max-width:359px){.app-signed header nav{gap:10px;font-size:14px}}

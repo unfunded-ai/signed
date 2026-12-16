@@ -209,11 +209,34 @@
 		form.elements.work.focus({ preventScroll: true });
 	});
 
+	/* Starting another work keeps the artist. Ending the session clears everyone. */
+	var session = 0;
+	var grid = form.closest('.cert-make__grid');
+	var status = form.querySelector('[data-cert-status]');
+	var hint = status.textContent;
 	var readyBtn = form.querySelector('[data-cert-download]');
+	var printBtn = form.querySelector('[data-cert-print]');
+	printBtn.addEventListener('click', async function () {
+		if (!checkReady()) return;
+		var current = session;
+		say('');
+		printBtn.disabled = true;
+		try { await output(current, true); }
+		catch (e) {
+			if (current === session) say('The print window could not open. Download the PDF to print your certificate.');
+		} finally {
+			if (current === session) printBtn.disabled = false;
+		}
+	});
 	readyBtn.addEventListener('click', function () {
 		if (!checkReady()) { return; }
 		busy(readyBtn, true, 'Making the PDF');
-		download().then(function () { busy(readyBtn, false); }).catch(function (e) { busy(readyBtn, false); say(e.message); });
+		var current = session;
+		output(current, false).then(function () {
+			if (session === current) { busy(readyBtn, false); }
+		}).catch(function (e) {
+			if (session === current) { busy(readyBtn, false); say(e.message); }
+		});
 	});
 
 	/* ---------- The PDF ---------- */
@@ -392,21 +415,83 @@
 		}
 	}
 
-	function download() {
+	function output(current, printing) {
 		var lib = window.jspdf && window.jspdf.jsPDF;
 		if (!lib) { return Promise.reject(new Error('The PDF maker did not load. Refresh the page and try again.')); }
 		if (!state.photo) { return Promise.reject(new Error('Add a photograph of the work first.')); }
 		var d = facts();
 		return loadImage(state.photo.url).then(function (img) {
+			if (session !== current) { return; }
 			var land = state.orient === 'landscape';
 			var doc = new lib({ unit: 'pt', format: state.paper === 'a4' ? 'a4' : 'letter', orientation: land ? 'landscape' : 'portrait' });
 			doc.setProperties({ title: 'Certificate of Authenticity · ' + d.work, author: d.artist, creator: 'Signed · boing.land' });
-			draw(doc, d, toJpeg(img), land);
+			var photo = toJpeg(img);
+			if (printing) {
+				return window.BoingPrint.print(doc, 1, function (page) { draw(page, d, photo, land); });
+			}
+			draw(doc, d, photo, land);
 			var safe = d.work.replace(/[\\\/:*?"<>|]+/g, '').trim() || 'Artwork';
 			doc.save('Certificate of Authenticity - ' + safe + '.pdf');
-			step('done');
+			if (session === current) { step('done'); }
 		});
 	}
 
-	render();
+	function clearSession() {
+		session++;
+		if (window.BoingPrint) window.BoingPrint.clear();
+		printBtn.disabled = false;
+		form.reset();
+		FIELDS.forEach(function (key) {
+			form.elements[key].value = '';
+			form.elements[key].removeAttribute('aria-invalid');
+		});
+		photoInput.value = '';
+		form.elements.unit.value = 'in';
+		state.paper = 'letter';
+		state.orient = 'portrait';
+		press('data-cert-paper', state.paper);
+		press('data-cert-orient', state.orient);
+		busy(readyBtn, false);
+		step('ready');
+		status.textContent = hint;
+		setPhoto(null);
+	}
+
+	form.addEventListener('submit', function (e) { e.preventDefault(); });
+	form.querySelector('[data-cert-finish]').addEventListener('click', function () {
+		if (!window.confirm('Clear the artwork, photograph and artist details from Signed? Any unsaved work will be lost. This cannot be undone. Downloaded PDFs and your original photograph will stay on this device.')) { return; }
+		clearSession();
+		status.textContent = 'Cleared. The preview shows the example again.';
+	});
+
+	/* A browser can restore a whole page, or refill fields after pageshow.
+	   Leave tab switches and file pickers alone. Keep a returning page covered
+	   until the browser has completed its history restoration. */
+	var started = false;
+	var restoreTimer;
+	function beginWork() {
+		started = true;
+		if (status.textContent !== hint) { status.textContent = hint; }
+	}
+	form.addEventListener('input', beginWork);
+	form.addEventListener('change', beginWork);
+	form.addEventListener('click', beginWork, true);
+	window.addEventListener('pagehide', function () {
+		window.clearTimeout(restoreTimer);
+		grid.classList.add('is-clearing');
+		clearSession();
+		started = false;
+	});
+	window.addEventListener('pageshow', function (e) {
+		if (e.persisted || grid.classList.contains('is-clearing')) {
+			grid.classList.add('is-clearing');
+			clearSession();
+			started = false;
+		}
+		restoreTimer = window.setTimeout(function () {
+			if (!started) { clearSession(); }
+			grid.classList.remove('is-clearing');
+		}, 0);
+	});
+	clearSession();
 })();
