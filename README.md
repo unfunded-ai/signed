@@ -4,7 +4,7 @@
 
 <p align="center"><b>A certificate of authenticity for your artwork, ready to sign, in two minutes.</b></p>
 
-<p align="center"><a href="https://boing.land/signed/"><b>boing.land/signed</b></a> · Use it now, nothing to install · Any web browser</p>
+<p align="center"><a href="https://unfunded.ai/signed/"><b>unfunded.ai/signed</b></a> · Use it now, nothing to install · Any web browser</p>
 
 ---
 
@@ -25,7 +25,7 @@ It is drawn in your own browser, so nothing you type or add ever leaves your com
 
 ## Use it
 
-Open [Signed](https://boing.land/signed/). To use it offline, choose **Code**, then **Download ZIP**. Unzip the folder and open `index.html`. Keep the files together.
+Open [Signed](https://unfunded.ai/signed/). To use it offline, choose **Code**, then **Download ZIP**. Unzip the folder and open `index.html`. Keep the files together.
 
 1. Fill in the artwork and artist details. Choose **Add photograph** and select a JPEG, PNG or WebP image.
 2. Choose **US Letter** or **A4**, then **Portrait** or **Landscape**. Check the preview.
@@ -34,14 +34,14 @@ Open [Signed](https://boing.land/signed/). To use it offline, choose **Code**, t
 
 Download any copies you want before leaving or reloading the page. On a shared computer, choose **Finish and clear** to clear your details and photograph from Signed. The original photograph and downloaded PDFs remain on the device.
 
-See the [illustrated guide](https://boing.land/signed/setup/).
+See the [illustrated guide](https://unfunded.ai/signed/setup/).
 
 ## What is here
 
-`index.html` is the certificate maker on its own. `signed.js` draws the live preview and the PDF, with [jsPDF](https://github.com/parallax/jsPDF) (MIT). `assets/` and `fonts/` are the boing.land styles and typefaces. `assets/print.js` prepares the same certificate for printing.
+`index.html` is the certificate maker on its own. `signed.js` draws the live preview and the PDF, with [jsPDF](https://github.com/parallax/jsPDF) (MIT). `assets/` and `fonts/` are the unfunded.ai styles and typefaces. `assets/print.js` prepares the same certificate for printing.
 
 ---
 
-<p align="center"><a href="https://boing.land/signed/"><b>boing.land/signed</b></a> · <a href="https://boing.land/apps/">All the apps</a> · <a href="https://boing.land/journal/">Journal</a> · <a href="LICENSE">License</a></p>
+<p align="center"><a href="https://unfunded.ai/signed/"><b>unfunded.ai/signed</b></a> · <a href="https://unfunded.ai/apps/">All the apps</a> · <a href="https://unfunded.ai/journal/">Journal</a> · <a href="LICENSE">License</a></p>
 
-<p align="center">Free for artists (PolyForm Noncommercial 1.0.0, with one added permission): use it to show and sell your own work; read it, change it, share it, just don't sell the app.<br>Made at <a href="https://boing.land"><b>boing.land</b></a>. Real software by one person.</p>
+<p align="center">Free for artists (PolyForm Noncommercial 1.0.0, with one added permission): use it to show and sell your own work; read it, change it, share it, just don't sell the app.<br>Made at <a href="https://unfunded.ai"><b>unfunded.ai</b></a>. Real software by one person.</p>
