@@ -107,7 +107,7 @@
 		h += '</tbody></table><p class="coa__stmt">This document certifies that the work described above is an original artwork by ' + v(m.artist) + '.</p></div></div>';
 		h += '<div class="coa__sign"><div><p class="coa__line"></p><p class="coa__lab">' + v(m.artist) + '</p></div>';
 		h += '<div><p class="coa__line">' + place.map(v).join(', ') + '</p><p class="coa__lab">' + placeLabel + '</p></div></div>';
-		h += '<p class="coa__foot">Made with Signed · unfunded.ai</p></div>';
+		h += '<p class="coa__foot" aria-hidden="true">&#160;</p></div>';   // no credit line on the artist's certificate; the empty line keeps the preview's spacing the same as the PDF
 		return h;
 	}
 
@@ -365,7 +365,7 @@
 			doc.text(d.artist, X, sy + 4, { baseline: 'top' });
 			doc.text(placeLabel, dx, sy + 4, { baseline: 'top' });
 			font('normal', 8);
-			doc.text('Made with Signed \u00b7 unfunded.ai', X, footTop, { baseline: 'top' });
+			// (19 Dec 2026) no credit line printed on the certificate; the space at the foot stays, so the layout is unchanged
 		}
 
 		if (!land) {
