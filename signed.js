@@ -1,5 +1,5 @@
 /* Free certificate of authenticity maker · /certificate/
- * Signed · boing.land/signed/ (13 Dec 2026). Live preview, US Letter or A4, portrait or landscape, then a vector PDF
+ * Signed · unfunded.ai/signed/ (13 Dec 2026). Live preview, US Letter or A4, portrait or landscape, then a vector PDF
  * drawn in the browser. No account, no email, nothing sent anywhere.
  */
 (function () {
@@ -107,7 +107,7 @@
 		h += '</tbody></table><p class="coa__stmt">This document certifies that the work described above is an original artwork by ' + v(m.artist) + '.</p></div></div>';
 		h += '<div class="coa__sign"><div><p class="coa__line"></p><p class="coa__lab">' + v(m.artist) + '</p></div>';
 		h += '<div><p class="coa__line">' + place.map(v).join(', ') + '</p><p class="coa__lab">' + placeLabel + '</p></div></div>';
-		h += '<p class="coa__foot">Made with Signed · boing.land</p></div>';
+		h += '<p class="coa__foot">Made with Signed · unfunded.ai</p></div>';
 		return h;
 	}
 
@@ -365,7 +365,7 @@
 			doc.text(d.artist, X, sy + 4, { baseline: 'top' });
 			doc.text(placeLabel, dx, sy + 4, { baseline: 'top' });
 			font('normal', 8);
-			doc.text('Made with Signed \u00b7 boing.land', X, footTop, { baseline: 'top' });
+			doc.text('Made with Signed \u00b7 unfunded.ai', X, footTop, { baseline: 'top' });
 		}
 
 		if (!land) {
@@ -424,7 +424,7 @@
 			if (session !== current) { return; }
 			var land = state.orient === 'landscape';
 			var doc = new lib({ unit: 'pt', format: state.paper === 'a4' ? 'a4' : 'letter', orientation: land ? 'landscape' : 'portrait' });
-			doc.setProperties({ title: 'Certificate of Authenticity · ' + d.work, author: d.artist, creator: 'Signed · boing.land' });
+			doc.setProperties({ title: 'Certificate of Authenticity · ' + d.work, author: d.artist, creator: 'Signed · unfunded.ai' });
 			var photo = toJpeg(img);
 			if (printing) {
 				return window.BoingPrint.print(doc, 1, function (page) { draw(page, d, photo, land); });
