@@ -20,14 +20,14 @@
   <form class="cert-form" data-cert-form autocomplete="off" novalidate>
    <fieldset class="cert-set">
     <legend>The artwork</legend>
-    <label class="cert-field cert-field--wide"><span>Title</span><input type="text" name="work" maxlength="160" autocomplete="off" placeholder="Red Line at Midnight"></label>
-    <label class="cert-field"><span>Year</span><input type="text" name="year" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="2026"></label>
+    <label class="cert-field cert-field--wide"><span>Title</span><input type="text" name="work" aria-required="true" maxlength="160" autocomplete="off" placeholder="Red Line at Midnight"></label>
+    <label class="cert-field"><span>Year</span><input type="text" name="year" aria-required="true" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="2026"></label>
     <label class="cert-field"><span>Inventory number, optional</span><input type="text" name="inventory" maxlength="60" autocomplete="off"></label>
-    <label class="cert-field"><span>Medium</span><input type="text" name="medium" maxlength="160" autocomplete="off" placeholder="Oil on canvas"></label>
+    <label class="cert-field"><span>Medium</span><input type="text" name="medium" aria-required="true" maxlength="160" autocomplete="off" placeholder="Oil on canvas"></label>
     <label class="cert-field"><span>Materials, optional</span><input type="text" name="materials" maxlength="160" autocomplete="off" placeholder="Canvas"></label>
     <div class="cert-size">
-     <label class="cert-field"><span>Height</span><input type="text" name="h" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="68"></label>
-     <label class="cert-field"><span>Width</span><input type="text" name="w" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="48"></label>
+     <label class="cert-field"><span>Height</span><input type="text" name="h" aria-required="true" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="68"></label>
+     <label class="cert-field"><span>Width</span><input type="text" name="w" aria-required="true" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="48"></label>
      <label class="cert-field"><span>Depth, optional</span><input type="text" name="d" inputmode="decimal" maxlength="12" autocomplete="off"></label>
      <label class="cert-field"><span>Unit</span><select name="unit" autocomplete="off"><option value="in">in</option><option value="cm">cm</option></select></label>
     </div>
@@ -42,11 +42,11 @@
    </fieldset>
    <fieldset class="cert-set">
     <legend>The artist</legend>
-    <label class="cert-field"><span>Your name</span><input type="text" name="artist" maxlength="120" autocomplete="off" placeholder="Alex Rowan"></label>
+    <label class="cert-field"><span>Your name</span><input type="text" name="artist" aria-required="true" maxlength="120" autocomplete="off" placeholder="Alex Rowan"></label>
     <label class="cert-field"><span>Studio name, optional</span><input type="text" name="studio" maxlength="120" autocomplete="off" placeholder="Alex Rowan Studio"></label>
     <label class="cert-field cert-field--wide"><span>Website, optional</span><input type="text" name="web" maxlength="160" autocomplete="off" inputmode="url" placeholder="alexrowan.museum.studio"></label>
     <label class="cert-field"><span>City, optional</span><input type="text" name="city" maxlength="80" autocomplete="off" placeholder="Los Angeles"></label>
-    <label class="cert-field"><span>Date</span><input type="text" name="date" maxlength="40" autocomplete="off" placeholder="May 4, 2026"></label>
+    <label class="cert-field"><span>Date</span><input type="text" name="date" aria-required="true" maxlength="40" autocomplete="off" placeholder="May 4, 2026"></label>
     <div class="cert-toggles">
      <fieldset class="cert-toggle">
       <legend>Paper size</legend>
@@ -60,7 +60,7 @@
    </fieldset>
    <div class="cert-get" data-cert-step="ready">
     <div class="cert-output">
-     <div class="sg-go sg-output"><div class="sg-actions"><button type="button" class="btn" data-cert-download>Download the PDF</button><button type="button" class="print-now" data-cert-print><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7h-3M6 14h12v7H6zM17 11h1"/></svg>Print now</button></div><p>No account needed. Signed makes the certificate on this device.</p></div>
+     <div class="sg-go sg-output"><div class="sg-actions"><button type="button" class="btn" data-cert-download>Download the PDF</button><button type="button" class="print-now" data-cert-print><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7h-3M6 14h12v7H6zM17 11h1"/></svg>Print now</button></div><p class="cert-get__msg" role="alert" data-cert-msg></p><p>No account needed. Signed makes the certificate on this device.</p></div>
     </div>
     <div class="cert-get__panel cert-get__panel--done">
      <p class="cert-get__title">Your certificate is downloading.</p>
@@ -71,7 +71,6 @@
      <button type="button" class="cert-finish" data-cert-finish>Finish and clear</button>
      <p role="status" data-cert-status>Clears this form and preview. Downloaded PDFs stay on your device.</p>
     </div>
-    <p class="cert-get__msg" role="alert" data-cert-msg></p>
    </div>
   </form>
   <div class="cert-preview-col">

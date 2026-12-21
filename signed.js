@@ -7,6 +7,43 @@
 
 	var C = window.MSW_CERT || {};
 	var S = C.sample || {};
+	/* (21 Dec 2026) the Spanish page (/es/signed/) makes a Spanish certificate: labels, messages, preview and PDF */
+	var ES = (document.documentElement.lang || '').slice(0, 2) === 'es';
+	var L = ES ? {
+		doc: 'Certificado de autenticidad', kicker: 'Obra original', work: 'Obra', inv: 'Inventario', year: 'Año', medium: 'Técnica',
+		materials: 'Materiales', dims: 'Medidas', artist: 'Artista', by: ' de ', onCert: ', en un certificado de autenticidad',
+		stmt: 'Este documento certifica que la obra descrita arriba es una obra original de ', place: 'Lugar y fecha', date: 'Fecha', inch: 'pulg.',
+		letter: 'Carta', portrait: 'Vertical', landscape: 'Horizontal',
+		noPhoto: 'Todavía no hay fotografía', addPhoto: 'Agregar fotografía', replace: 'Cambiar',
+		badType: 'Usa una fotografía JPEG o PNG.', tooBig: 'Esa fotografía pesa más de 25 MB. Usa una copia más pequeña.',
+		unread: 'No se pudo leer ese archivo como fotografía. Prueba con otro JPEG o PNG.',
+		fill: 'Primero llena ', and: ' y ', names: { work: 'el título', year: 'el año', medium: 'la técnica', h: 'la altura', w: 'el ancho', artist: 'tu nombre', date: 'la fecha' },
+		kept: ' La fotografía que agregaste antes se queda.',
+		numbers: 'La altura, el ancho y la profundidad deben ser números mayores que cero, como 24 o 24.5.',
+		needPhoto: 'Primero agrega una fotografía de la obra.',
+		noPrint: 'No se pudo abrir la ventana de impresión. Descarga el PDF para imprimir tu certificado.',
+		making: 'Haciendo el PDF', noLib: 'El creador de PDF no cargó. Actualiza la página e inténtalo de nuevo.',
+		file: 'Certificado de autenticidad', fallback: 'Obra',
+		confirm: '¿Borrar de Signed la obra, la fotografía y los datos del artista? Lo que no hayas guardado se perderá. No se puede deshacer. Los PDF que descargaste y tu fotografía original se quedan en este dispositivo.',
+		cleared: 'Listo. La vista previa vuelve a mostrar el ejemplo.'
+	} : {
+		doc: 'Certificate of Authenticity', kicker: 'Original work', work: 'Artwork', inv: 'Inventory', year: 'Year', medium: 'Medium',
+		materials: 'Materials', dims: 'Dimensions', artist: 'Artist', by: ' by ', onCert: ', on a certificate of authenticity',
+		stmt: 'This document certifies that the work described above is an original artwork by ', place: 'Place and date', date: 'Date', inch: 'in',
+		letter: 'US Letter', portrait: 'Portrait', landscape: 'Landscape',
+		noPhoto: 'No photograph yet', addPhoto: 'Add photograph', replace: 'Replace',
+		badType: 'Use a JPEG or PNG photograph.', tooBig: 'That photograph is over 25 MB. Use a smaller copy.',
+		unread: 'That file could not be read as a photograph. Try another JPEG or PNG.',
+		fill: 'Fill in ', and: ' and ', names: { work: 'the title', year: 'the year', medium: 'the medium', h: 'the height', w: 'the width', artist: 'your name', date: 'the date' },
+		kept: ' The photograph you added before stays.',
+		numbers: 'Height, width and depth take numbers above zero, like 24 or 24.5.',
+		needPhoto: 'Add a photograph of the work first.',
+		noPrint: 'The print window could not open. Download the PDF to print your certificate.',
+		making: 'Making the PDF', noLib: 'The PDF maker did not load. Refresh the page and try again.',
+		file: 'Certificate of Authenticity', fallback: 'Artwork',
+		confirm: 'Clear the artwork, photograph and artist details from Signed? Any unsaved work will be lost. This cannot be undone. Downloaded PDFs and your original photograph will stay on this device.',
+		cleared: 'Cleared. The preview shows the example again.'
+	};
 
 	/* ---------- Hero: scale the two certificates to the dark table ---------- */
 	function fitStage() {
@@ -48,7 +85,7 @@
 	}
 	function dims(h, w, d, unit) {
 		var p = [h, w, d].filter(function (v) { return v !== '' && v != null; });
-		return p.length ? p.join(' × ') + ' ' + (unit === 'cm' ? 'cm' : 'in') : '';
+		return p.length ? p.join(' × ') + ' ' + (unit === 'cm' ? 'cm' : L.inch) : '';
 	}
 
 	/* ---------- What the preview shows: typed facts, or the demo artwork ---------- */
@@ -82,13 +119,13 @@
 	/* Top left: the artist in black, then studio and website, smaller, in grey.
 	   Bottom: a blank line to sign (artist name under it) and the place and date, printed on its line. */
 	function renderCert(m) {
-		var rows = [['Artwork', m.work]];
-		if (m.inventory.t) { rows.push(['Inventory', m.inventory]); }
-		rows.push(['Year', m.year], ['Medium', m.medium]);
-		if (m.materials.t) { rows.push(['Materials', m.materials]); }
-		rows.push(['Dimensions', m.dims], ['Artist', m.artist]);
+		var rows = [[L.work, m.work]];
+		if (m.inventory.t) { rows.push([L.inv, m.inventory]); }
+		rows.push([L.year, m.year], [L.medium, m.medium]);
+		if (m.materials.t) { rows.push([L.materials, m.materials]); }
+		rows.push([L.dims, m.dims], [L.artist, m.artist]);
 		var place = [m.city, m.date].filter(function (x) { return x.t; });
-		var placeLabel = (!m.date.t || m.city.t) ? 'Place and date' : 'Date';
+		var placeLabel = (!m.date.t || m.city.t) ? L.place : L.date;
 		var cls = 'coa coa--' + state.paper + (state.orient === 'landscape' ? ' coa--land' : '');
 		var h = '<div class="' + cls + '" data-coa>';
 		h += '<div class="coa__head"><div><p class="coa__artist">' + v(m.artist) + '</p>';
@@ -98,13 +135,13 @@
 			if (m.web.t) { h += '<p>' + v(m.web) + '</p>'; }
 			h += '</div>';
 		}
-		h += '</div><div class="coa__right"><p class="coa__doc">Certificate of Authenticity</p>';
-		if (m.inventory.t) { h += '<p class="coa__inv">Inventory ' + v(m.inventory) + '</p>'; }
+		h += '</div><div class="coa__right"><p class="coa__doc">' + L.doc + '</p>';
+		if (m.inventory.t) { h += '<p class="coa__inv">' + L.inv + ' ' + v(m.inventory) + '</p>'; }
 		h += '</div></div><div class="coa__body"><div class="coa__media">';
-		if (m.image) { h += '<img src="' + esc(m.image) + '" alt="' + esc(m.work.t + (m.artist.t ? ' by ' + m.artist.t : '') + ', on a certificate of authenticity') + '">'; }
-		h += '</div><div class="coa__text"><p class="coa__kicker">Original work</p><p class="coa__name">' + v(m.work) + '</p><table class="coa__facts"><tbody>';
+		if (m.image) { h += '<img src="' + esc(m.image) + '" alt="' + esc(m.work.t + (m.artist.t ? L.by + m.artist.t : '') + L.onCert) + '">'; }
+		h += '</div><div class="coa__text"><p class="coa__kicker">' + L.kicker + '</p><p class="coa__name">' + v(m.work) + '</p><table class="coa__facts"><tbody>';
 		rows.forEach(function (r) { h += '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + v(r[1]) + '</td></tr>'; });
-		h += '</tbody></table><p class="coa__stmt">This document certifies that the work described above is an original artwork by ' + v(m.artist) + '.</p></div></div>';
+		h += '</tbody></table><p class="coa__stmt">' + L.stmt + v(m.artist) + '.</p></div></div>';
 		h += '<div class="coa__sign"><div><p class="coa__line"></p><p class="coa__lab">' + v(m.artist) + '</p></div>';
 		h += '<div><p class="coa__line">' + place.map(v).join(', ') + '</p><p class="coa__lab">' + placeLabel + '</p></div></div>';
 		h += '<p class="coa__foot" aria-hidden="true">&#160;</p></div>';   // no credit line on the artist's certificate; the empty line keeps the preview's spacing the same as the PDF
@@ -126,7 +163,7 @@
 	}
 	function render() {
 		fit.innerHTML = renderCert(model());
-		label.textContent = (state.paper === 'a4' ? 'A4' : 'US Letter') + ' · ' + (state.orient === 'landscape' ? 'Landscape' : 'Portrait');
+		label.textContent = (state.paper === 'a4' ? 'A4' : L.letter) + ' · ' + (state.orient === 'landscape' ? L.landscape : L.portrait);
 		fitPreview();
 	}
 
@@ -159,18 +196,29 @@
 		if (state.photo) { URL.revokeObjectURL(state.photo.url); }
 		state.photo = file ? { url: URL.createObjectURL(file), name: file.name } : null;
 		thumb.src = state.photo ? state.photo.url : (S.image || '');
-		photoName.textContent = state.photo ? state.photo.name : 'No photograph yet';
-		photoLabel.textContent = state.photo ? 'Replace' : 'Add photograph';
+		photoName.textContent = state.photo ? state.photo.name : L.noPhoto;
+		photoLabel.textContent = state.photo ? L.replace : L.addPhoto;
+		photoErr('');
 		thumb.parentNode.classList.toggle('has-photo', !!state.photo);
 		render();
 	}
+	/* (21 Dec 2026) a file that is not a readable photograph is refused when it is picked, with the message in the photograph row */
+	var photoRow = form.querySelector('.cert-photo');
+	var photoMsg = document.createElement('p');
+	photoMsg.className = 'cert-photo__err';
+	photoMsg.setAttribute('role', 'alert');
+	if (photoRow) { photoRow.insertAdjacentElement('afterend', photoMsg); }   // its own line under the row, readable on a phone
+	function photoErr(t) { photoMsg.textContent = t || ''; }
 	photoInput.addEventListener('change', function () {
 		var f = photoInput.files && photoInput.files[0];
 		if (!f) { return; }
-		if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { say('Use a JPEG, PNG or WebP photograph.'); return; }
-		if (f.size > 25 * 1024 * 1024) { say('That photograph is over 25 MB. Use a smaller copy.'); return; }
-		say('');
-		setPhoto(f);
+		function no(t) { photoInput.value = ''; photoErr(t + (state.photo ? L.kept : '')); }
+		if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { no(L.badType); return; }
+		if (f.size > 25 * 1024 * 1024) { no(L.tooBig); return; }
+		var url = URL.createObjectURL(f), test = new Image();
+		test.onload = function () { URL.revokeObjectURL(url); say(''); setPhoto(f); };
+		test.onerror = function () { URL.revokeObjectURL(url); no(L.unread); };
+		test.src = url;
 	});
 
 	/* ---------- Steps: ready, done. No email, no code: the PDF downloads at once. ---------- */
@@ -182,19 +230,28 @@
 	}
 
 	function checkReady() {
-		var first = null;
+		var first = null, missing = [];
 		REQUIRED.forEach(function (k) {
 			var el = form.elements[k];
-			if (!val(k)) { el.setAttribute('aria-invalid', 'true'); if (!first) { first = el; } }
+			if (!val(k)) { el.setAttribute('aria-invalid', 'true'); missing.push(L.names[k]); if (!first) { first = el; } }
 		});
 		if (first) {
-			say('Fill in the title, year, medium, height, width, your name and the date first.');
-			first.focus();
+			/* (21 Dec 2026) name only what is missing: "Fill in the title first." */
+			var list = missing.length > 1 ? missing.slice(0, -1).join(', ') + L.and + missing[missing.length - 1] : missing[0];
+			say(L.fill + list + (ES ? '.' : ' first.'));
+			first.focus({ preventScroll: true });
+			return false;
+		}
+		var bad = ['h', 'w', 'd'].filter(function (k) { return val(k) && (!/^\d+([.,]\d+)?$/.test(val(k)) || !(parseFloat(val(k).replace(',', '.')) > 0)); });
+		if (bad.length) {
+			bad.forEach(function (k) { form.elements[k].setAttribute('aria-invalid', 'true'); });
+			say(L.numbers);
+			form.elements[bad[0]].focus({ preventScroll: true });
 			return false;
 		}
 		if (!state.photo) {
-			say('Add a photograph of the work first.');
-			photoInput.focus();
+			say(L.needPhoto);
+			photoInput.focus({ preventScroll: true });
 			return false;
 		}
 		return true;
@@ -223,14 +280,14 @@
 		printBtn.disabled = true;
 		try { await output(current, true); }
 		catch (e) {
-			if (current === session) say('The print window could not open. Download the PDF to print your certificate.');
+			if (current === session) say(L.noPrint);
 		} finally {
 			if (current === session) printBtn.disabled = false;
 		}
 	});
 	readyBtn.addEventListener('click', function () {
 		if (!checkReady()) { return; }
-		busy(readyBtn, true, 'Making the PDF');
+		busy(readyBtn, true, L.making);
 		var current = session;
 		output(current, false).then(function () {
 			if (session === current) { busy(readyBtn, false); }
@@ -244,7 +301,7 @@
 		return new Promise(function (res, rej) {
 			var i = new Image();
 			i.onload = function () { res(i); };
-			i.onerror = function () { rej(new Error('That photograph could not be read. Try a JPEG.')); };
+			i.onerror = function () { rej(new Error(L.unread)); };
 			i.src = src;
 		});
 	}
@@ -260,12 +317,25 @@
 		x.drawImage(img, 0, 0, c.width, c.height);
 		return { data: c.toDataURL('image/jpeg', 0.9), w: c.width, h: c.height };
 	}
+	/* (21 Dec 2026) the PDF's letters cannot draw emoji; they are left out of the PDF instead of printing as junk */
+	var WIN = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ', MAP = { 'Ł': 'L', 'ł': 'l', 'Đ': 'D', 'đ': 'd', '№': 'No.', 'ı': 'i', 'Ħ': 'H', 'ħ': 'h', 'ß': 'ß' };
+	function latin(t) {   // (21 Dec 2026) letters outside the PDF's Western set become their plain form (Ł to L, ź to z, № to No.)
+		return Array.from(t).map(function (c) {
+			if (c.charCodeAt(0) < 256 || WIN.indexOf(c) >= 0) { return c; }
+			if (MAP[c]) { return MAP[c]; }
+			var b = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+			return b.length && b.charCodeAt(0) < 256 ? b : '';
+		}).join('');
+	}
+	function clean(t) { return latin(String(t || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F1E6}-\u{1F1FF}\u{E0020}-\u{E007F}]/gu, '').replace(/\s{2,}/g, ' ').trim()); }
 	function facts() {
-		return {
+		var f = {
 			work: val('work'), year: val('year'), inventory: val('inventory'), medium: val('medium'), materials: val('materials'),
 			dims: dims(val('h'), val('w'), val('d'), val('unit')), artist: val('artist'), studio: val('studio'), web: val('web'),
 			city: val('city'), date: val('date')
 		};
+		Object.keys(f).forEach(function (k) { f[k] = clean(f[k]); });
+		return f;
 	}
 
 	function draw(doc, d, im, land) {
@@ -294,53 +364,67 @@
 			var k = Math.min(w / im.w, h / im.h), dw = im.w * k, dh = im.h * k;
 			doc.addImage(im.data, 'JPEG', x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 		}
-		var rows = [['Artwork', d.work]];
-		if (d.inventory) { rows.push(['Inventory', d.inventory]); }
-		rows.push(['Year', d.year], ['Medium', d.medium]);
-		if (d.materials) { rows.push(['Materials', d.materials]); }
-		rows.push(['Dimensions', d.dims], ['Artist', d.artist]);
+		var rows = [[L.work, d.work]];
+		if (d.inventory) { rows.push([L.inv, d.inventory]); }
+		rows.push([L.year, d.year], [L.medium, d.medium]);
+		if (d.materials) { rows.push([L.materials, d.materials]); }
+		rows.push([L.dims, d.dims], [L.artist, d.artist]);
+		var FS = 10, LH = 15;   // table and statement size; only very long facts make them smaller (21 Dec 2026)
 		function tableHeight(w, th) {
-			font('normal', 10);
+			font('normal', FS);
 			var hgt = 0;
-			rows.forEach(function (r) { hgt += Math.max(1, doc.splitTextToSize(String(r[1] || ''), w - w * th - 12).length) * 15 + 6; });
+			rows.forEach(function (r) { hgt += Math.max(1, doc.splitTextToSize(String(r[1] || ''), w - w * th - 12).length) * LH + 6; });
 			return hgt;
 		}
 		function table(x, y, w, th) {
 			var thW = w * th;
 			rows.forEach(function (r) {
-				font('normal', 10);
+				font('normal', FS);
 				var lines = doc.splitTextToSize(String(r[1] || ''), w - thW - 12);
-				font('bold', 10, MUTE);
+				font('bold', FS, MUTE);
 				doc.text(r[0], x + 6, y + 5, { baseline: 'top' });
-				font('normal', 10);
-				lines.forEach(function (ln, i) { doc.text(ln, x + thW + 6, y + 5 + i * 15, { baseline: 'top' }); });
-				y += Math.max(1, lines.length) * 15 + 6;
+				font('normal', FS);
+				lines.forEach(function (ln, i) { doc.text(ln, x + thW + 6, y + 5 + i * LH, { baseline: 'top' }); });
+				y += Math.max(1, lines.length) * LH + 6;
 				line(x, y, x + w, y, 0.75, RULE);
 			});
 			return y;
 		}
-		var statement = 'This document certifies that the work described above is an original artwork by ' + d.artist + '.';
+		var statement = L.stmt + d.artist + '.';
 
 		/* Header: the artist in black capitals, then studio and website, smaller, in grey */
-		var leftMax = CW - 260, y = top;
+		/* (21 Dec 2026) wrap() measures the letter spacing too, so a long name never runs into the heading on the right;
+		   web addresses break after / . or -, never inside a word */
+		function wrap(t, w, sp, url) {
+			var parts = url ? String(t).split(/(?<=[\/.\-])|(?=\s)/) : String(t).split(/(?<=-)|(?=\s)/), out = [], cur = '';
+			function wid(x) { return doc.getTextWidth(x) + sp * Math.max(0, x.length - 1); }
+			parts.forEach(function (p) {
+				var next = cur ? cur + p : p.replace(/^\s+/, '');
+				if (!cur || wid(next) <= w) { cur = next; return; }
+				out.push(cur.trim()); cur = p.replace(/^\s+/, '');
+			});
+			if (cur) out.push(cur.trim());
+			var res = [];
+			out.forEach(function (ln) { if (wid(ln) <= w) { res.push(ln); } else { doc.splitTextToSize(ln, w / (1 + sp / 5)).forEach(function (x) { res.push(x); }); } });
+			return res;
+		}
+		var leftMax = CW - 300, y = top;
 		font('bold', 10.5);
-		doc.setCharSpace(2);
-		doc.splitTextToSize(d.artist.toUpperCase(), leftMax * 0.82).forEach(function (ln) { doc.text(ln, X, y, { baseline: 'top' }); y += 14; });
+		wrap(d.artist.toUpperCase(), leftMax, 2).forEach(function (ln) { doc.setCharSpace(2); doc.text(ln, X, y, { baseline: 'top' }); y += 14; });
 		doc.setCharSpace(0);
-		var sub = [d.studio, d.web].filter(Boolean);
+		var sub = [[d.studio, false], [d.web, true]].filter(function (x) { return x[0]; });
 		if (sub.length) {
 			y += 3.75;
 			font('normal', 8.25, MUTE);
-			doc.setCharSpace(0.26);
 			sub.forEach(function (s) {
-				doc.splitTextToSize(s, leftMax * 0.94).forEach(function (ln) { doc.text(ln, X, y, { baseline: 'top' }); y += 12.4; });
+				wrap(s[0], leftMax, 0.26, s[1]).forEach(function (ln) { doc.setCharSpace(0.26); doc.text(ln, X, y, { baseline: 'top' }); y += 12.4; });
 			});
 			doc.setCharSpace(0);
 		}
 		font('bold', 21);
-		doc.text('Certificate of Authenticity', R, top, { align: 'right', baseline: 'top' });
+		doc.text(L.doc, R, top, { align: 'right', baseline: 'top' });
 		var ry = top + 29;
-		if (d.inventory) { font('normal', 12); doc.text('Inventory ' + d.inventory, R, ry, { align: 'right', baseline: 'top' }); ry += 17; }
+		if (d.inventory) { font('normal', 12); wrap(L.inv + ' ' + d.inventory, 270, 0, true).forEach(function (ln) { doc.text(ln, R, ry, { align: 'right', baseline: 'top' }); ry += 17; }); }
 		var hb = Math.max(top + 55, Math.max(y, ry) + 13);
 		line(X, hb, R, hb, 1.5, INK);
 
@@ -351,7 +435,7 @@
 		var sy = fy - 43;
 		var limit = sy - 56;
 		var place = [d.city, d.date].filter(Boolean).join(', ');
-		var placeLabel = (!d.date || d.city) ? 'Place and date' : 'Date';
+		var placeLabel = (!d.date || d.city) ? L.place : L.date;
 		function signAndFoot() {
 			var colW = (CW - 38) / 2, dx = X + colW + 38;
 			line(X, sy, X + colW, sy, 1, INK);
@@ -362,76 +446,87 @@
 				pl.forEach(function (ln, i) { doc.text(ln, dx, sy - 5 - (pl.length - 1 - i) * 15, { baseline: 'bottom' }); });
 			}
 			font('normal', 9);
-			doc.text(d.artist, X, sy + 4, { baseline: 'top' });
+			doc.splitTextToSize(d.artist, colW).slice(0, 2).forEach(function (ln, i) { doc.text(ln, X, sy + 4 + i * 11, { baseline: 'top' }); });
 			doc.text(placeLabel, dx, sy + 4, { baseline: 'top' });
 			font('normal', 8);
 			// (19 Dec 2026) no credit line printed on the certificate; the space at the foot stays, so the layout is unchanged
 		}
 
+		/* (21 Dec 2026) a long title gets a smaller size so the photograph keeps its room and nothing reaches the signature lines */
+		var TS = 21, tl, above;
 		if (!land) {
-			font('bold', 21);
-			var tl = doc.splitTextToSize(d.work, CW);
-			font('normal', 10);
-			var sl = doc.splitTextToSize(statement, CW);
-			var above = hb + 18 + 16.8 + tl.length * 25.2 + 14 + 14 + tableHeight(CW, 0.34) + 10 + sl.length * 16;
+			var sl, STEPS = [[21, 10], [19, 10], [17, 10], [15, 10], [13, 10], [13, 9], [13, 8], [13, 7]];
+			for (var si = 0; si < STEPS.length; si++) {
+				TS = STEPS[si][0]; FS = STEPS[si][1]; LH = FS * 1.5;
+				font('normal', FS); sl = doc.splitTextToSize(statement, CW);
+				font('bold', TS);
+				tl = doc.splitTextToSize(d.work, CW);
+				above = hb + 18 + 16.8 + tl.length * TS * 1.2 + 14 + 14 + tableHeight(CW, 0.34) + 10 + sl.length * LH * 16 / 15;
+				if (limit - above >= (si < 5 ? 200 : 110)) break;
+			}
 			var imgH = Math.max(110, Math.min(H - 522, limit - above));
 			y = hb + 18;
 			font('bold', 9);
-			caps('ORIGINAL WORK', W / 2, y, 9, true);
+			caps(L.kicker.toUpperCase(), W / 2, y, 9, true);
 			y += 16.8;
-			font('bold', 21);
-			tl.forEach(function (ln) { doc.text(ln, W / 2, y, { align: 'center', baseline: 'top' }); y += 25.2; });
+			font('bold', TS);
+			tl.forEach(function (ln) { doc.text(ln, W / 2, y, { align: 'center', baseline: 'top' }); y += TS * 1.2; });
 			y += 14;
 			image(X, y, CW, imgH);
 			y += imgH + 14;
 			y = table(X, y, CW, 0.34);
-			font('normal', 10);
+			font('normal', FS);
 			y += 10;
-			sl.forEach(function (ln) { doc.text(ln, W / 2, y, { align: 'center', baseline: 'top' }); y += 16; });
+			sl.forEach(function (ln) { doc.text(ln, W / 2, y, { align: 'center', baseline: 'top' }); y += LH * 16 / 15; });
 			signAndFoot();
 		} else {
 			var gap = 30, leftW = (CW - gap) / 2.1, rightW = CW - gap - leftW, rx = X + leftW + gap;
 			var bodyTop = hb + 18;
-			font('bold', 21);
-			var tl2 = doc.splitTextToSize(d.work, rightW);
-			font('normal', 10);
-			var sl2 = doc.splitTextToSize(statement, rightW);
-			var rH = 16.8 + tl2.length * 25.2 + 12 + tableHeight(rightW, 0.38) + 10 + sl2.length * 16;
-			var imgH2 = Math.max(160, Math.min(H - 247.5, limit - bodyTop));
+			var sl2, tl2, rH, STEPS2 = [[21, 10], [19, 10], [17, 10], [15, 10], [13, 10], [13, 9], [13, 8], [13, 7]];
+			for (var sj = 0; sj < STEPS2.length; sj++) {
+				TS = STEPS2[sj][0]; FS = STEPS2[sj][1]; LH = FS * 1.5;
+				font('normal', FS); sl2 = doc.splitTextToSize(statement, rightW);
+				font('bold', TS);
+				tl2 = doc.splitTextToSize(d.work, rightW);
+				rH = 16.8 + tl2.length * TS * 1.2 + 12 + tableHeight(rightW, 0.38) + 10 + sl2.length * LH * 16 / 15;
+				if (bodyTop + rH <= limit + 16) break;   // at least 40pt of clear paper above the signature lines
+			}
+			var imgH2 = Math.max(80, Math.min(H - 247.5, limit - bodyTop));
 			var bodyH = Math.max(imgH2, rH);
 			image(X, bodyTop + (bodyH - imgH2) / 2, leftW, imgH2);
 			var yy = bodyTop + (bodyH - rH) / 2;
 			font('bold', 9);
-			caps('ORIGINAL WORK', rx, yy, 9, false);
+			caps(L.kicker.toUpperCase(), rx, yy, 9, false);
 			yy += 16.8;
-			font('bold', 21);
-			tl2.forEach(function (ln) { doc.text(ln, rx, yy, { baseline: 'top' }); yy += 25.2; });
+			font('bold', TS);
+			tl2.forEach(function (ln) { doc.text(ln, rx, yy, { baseline: 'top' }); yy += TS * 1.2; });
 			yy += 12;
 			yy = table(rx, yy, rightW, 0.38);
-			font('normal', 10);
+			font('normal', FS);
 			yy += 10;
-			sl2.forEach(function (ln) { doc.text(ln, rx, yy, { baseline: 'top' }); yy += 16; });
+			sl2.forEach(function (ln) { doc.text(ln, rx, yy, { baseline: 'top' }); yy += LH * 16 / 15; });
 			signAndFoot();
 		}
 	}
 
 	function output(current, printing) {
 		var lib = window.jspdf && window.jspdf.jsPDF;
-		if (!lib) { return Promise.reject(new Error('The PDF maker did not load. Refresh the page and try again.')); }
-		if (!state.photo) { return Promise.reject(new Error('Add a photograph of the work first.')); }
+		if (!lib) { return Promise.reject(new Error(L.noLib)); }
+		if (!state.photo) { return Promise.reject(new Error(L.needPhoto)); }
 		var d = facts();
 		return loadImage(state.photo.url).then(function (img) {
 			if (session !== current) { return; }
 			var land = state.orient === 'landscape';
 			var doc = new lib({ unit: 'pt', format: state.paper === 'a4' ? 'a4' : 'letter', orientation: land ? 'landscape' : 'portrait' });
-			doc.setProperties({ title: 'Certificate of Authenticity · ' + d.work, author: d.artist, creator: 'Signed · unfunded.ai' });
+			doc.setProperties({ title: L.doc + ' · ' + d.work, author: d.artist, creator: 'Signed · unfunded.ai' });
 			var photo = toJpeg(img);
 			if (printing) {
 				return window.BoingPrint.print(doc, 1, function (page) { draw(page, d, photo, land); });
 			}
 			draw(doc, d, photo, land);
-			var safe = d.work.replace(/[\\\/:*?"<>|]+/g, '').trim() || 'Artwork';
-			doc.save('Certificate of Authenticity - ' + safe + '.pdf');
+			var safe = d.work.replace(/[\\\/:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim() || L.fallback;
+			if (safe.length > 60) { safe = safe.slice(0, 60).replace(/\s+\S*$/, '').replace(/(\s+(de|del|la|el|los|las|y|en|a|the|of|and|in|on|at|for|to|by))+$/i, '').replace(/[\s.,;:\-]+$/, '') || safe.slice(0, 60); }   // (21 Dec 2026) a short file name
+			doc.save(L.file + ' - ' + safe + '.pdf');
 			if (session === current) { step('done'); }
 		});
 	}
@@ -459,9 +554,9 @@
 
 	form.addEventListener('submit', function (e) { e.preventDefault(); });
 	form.querySelector('[data-cert-finish]').addEventListener('click', function () {
-		if (!window.confirm('Clear the artwork, photograph and artist details from Signed? Any unsaved work will be lost. This cannot be undone. Downloaded PDFs and your original photograph will stay on this device.')) { return; }
+		if (!window.confirm(L.confirm)) { return; }
 		clearSession();
-		status.textContent = 'Cleared. The preview shows the example again.';
+		status.textContent = L.cleared;
 	});
 
 	/* A browser can restore a whole page, or refill fields after pageshow.
