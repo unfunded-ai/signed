@@ -509,6 +509,10 @@
 		}
 	}
 
+	// unfunded.ai counts openings, PDFs and prints: the page asks for one empty address, and nothing you typed is in it.
+	// Only on unfunded.ai: a copy of this app anywhere else counts nothing.
+	function useCount(w){if(/(^|\.)unfunded\.ai$/.test(location.hostname))try{new Image().src='/'+w;}catch(e){}}
+	useCount('opened/signed');
 	function output(current, printing) {
 		var lib = window.jspdf && window.jspdf.jsPDF;
 		if (!lib) { return Promise.reject(new Error(L.noLib)); }
@@ -521,12 +525,14 @@
 			doc.setProperties({ title: L.doc + ' · ' + d.work, author: d.artist, creator: 'Signed · unfunded.ai' });
 			var photo = toJpeg(img);
 			if (printing) {
+				useCount('count/signed-print');
 				return window.BoingPrint.print(doc, 1, function (page) { draw(page, d, photo, land); });
 			}
 			draw(doc, d, photo, land);
 			var safe = d.work.replace(/[\\\/:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim() || L.fallback;
 			if (safe.length > 60) { safe = safe.slice(0, 60).replace(/\s+\S*$/, '').replace(/(\s+(de|del|la|el|los|las|y|en|a|the|of|and|in|on|at|for|to|by))+$/i, '').replace(/[\s.,;:\-]+$/, '') || safe.slice(0, 60); }   // (21 Dec 2026) a short file name
 			doc.save(L.file + ' - ' + safe + '.pdf');
+			useCount('count/signed-pdf');
 			if (session === current) { step('done'); }
 		});
 	}

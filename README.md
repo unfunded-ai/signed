@@ -40,8 +40,10 @@ See the [illustrated guide](https://unfunded.ai/signed/setup/).
 
 `index.html` is the certificate maker on its own. `signed.js` draws the live preview and the PDF, with [jsPDF](https://github.com/parallax/jsPDF) (MIT). `assets/` and `fonts/` are the unfunded.ai styles and typefaces. `assets/print.js` prepares the same certificate for printing.
 
+On unfunded.ai itself, Cloudflare counts page views, without cookies, and opening Signed, making a PDF and printing each ask for one empty address (`/opened/signed`, `/count/signed-pdf`, `/count/signed-print`), so they can be counted. Nothing you typed is in it. A copy anywhere else does neither. How unfunded.ai counts: [Privacy](https://unfunded.ai/license/#privacy).
+
 ---
 
 <p align="center"><a href="https://unfunded.ai/signed/"><b>unfunded.ai/signed</b></a> · <a href="https://unfunded.ai/apps/">All the apps</a> · <a href="https://unfunded.ai/journal/">Journal</a> · <a href="LICENSE">License</a></p>
 
-<p align="center">Free for artists (PolyForm Noncommercial 1.0.0, with one added permission): use it to show and sell your own work; read it, change it, share it, just don't sell the app.<br>Made at <a href="https://unfunded.ai"><b>unfunded.ai</b></a>. Real software by one person.</p>
+<p align="center">Free for artists (PolyForm Noncommercial 1.0.0, with one added permission): use it to show and sell your own work; read it, change it, share it, just don't sell the app.<br>Made at <a href="https://unfunded.ai"><b>unfunded.ai</b></a>. Real software by one person. AI writes the code: <a href="https://unfunded.ai/about/">how it is made</a>.</p>
