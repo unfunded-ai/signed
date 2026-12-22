@@ -111,6 +111,8 @@
 			m.dims = { t: dims(S.h, S.w, S.d, S.unit), s: true };
 		}
 		m.image = state.photo ? state.photo.url : (S.image || '');
+		m.imageSample = !state.photo;
+		m.mixed = any;   // (22 Dec 2026) once the artist types, what is still the sample shows pale, so no one takes Alex Rowan for their own
 		return m;
 	}
 
@@ -126,7 +128,7 @@
 		rows.push([L.dims, m.dims], [L.artist, m.artist]);
 		var place = [m.city, m.date].filter(function (x) { return x.t; });
 		var placeLabel = (!m.date.t || m.city.t) ? L.place : L.date;
-		var cls = 'coa coa--' + state.paper + (state.orient === 'landscape' ? ' coa--land' : '');
+		var cls = 'coa coa--' + state.paper + (state.orient === 'landscape' ? ' coa--land' : '') + (m.mixed ? ' coa--mixed' : '');
 		var h = '<div class="' + cls + '" data-coa>';
 		h += '<div class="coa__head"><div><p class="coa__artist">' + v(m.artist) + '</p>';
 		if (m.studio.t || m.web.t) {
@@ -138,7 +140,7 @@
 		h += '</div><div class="coa__right"><p class="coa__doc">' + L.doc + '</p>';
 		if (m.inventory.t) { h += '<p class="coa__inv">' + L.inv + ' ' + v(m.inventory) + '</p>'; }
 		h += '</div></div><div class="coa__body"><div class="coa__media">';
-		if (m.image) { h += '<img src="' + esc(m.image) + '" alt="' + esc(m.work.t + (m.artist.t ? L.by + m.artist.t : '') + L.onCert) + '">'; }
+		if (m.image) { h += '<img' + (m.imageSample ? ' class="is-sample"' : '') + ' src="' + esc(m.image) + '" alt="' + esc(m.work.t + (m.artist.t ? L.by + m.artist.t : '') + L.onCert) + '">'; }
 		h += '</div><div class="coa__text"><p class="coa__kicker">' + L.kicker + '</p><p class="coa__name">' + v(m.work) + '</p><table class="coa__facts"><tbody>';
 		rows.forEach(function (r) { h += '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + v(r[1]) + '</td></tr>'; });
 		h += '</tbody></table><p class="coa__stmt">' + L.stmt + v(m.artist) + '.</p></div></div>';
