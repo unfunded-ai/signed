@@ -1110,3 +1110,6 @@ body.home.c2 .shelf{margin-top:26px}
 @media (max-width:1079px) and (min-width:701px){
  .family{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;justify-items:center;align-items:center;row-gap:30px}
 }
+/* The credit: the same quiet grey line as in the apps, left with the text, never centered */
+.made-by{margin:24px 0 0;font-size:14px;line-height:1.45;color:#6E6E73;text-align:left;max-width:none}
+.made-by a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
