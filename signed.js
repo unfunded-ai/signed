@@ -19,7 +19,7 @@
 		unread: 'No se pudo leer ese archivo como fotografía. Prueba con otro JPEG o PNG.',
 		fill: 'Primero llena ', and: ' y ', names: { work: 'el título', year: 'el año', medium: 'la técnica', h: 'la altura', w: 'el ancho', artist: 'tu nombre', date: 'la fecha' },
 		kept: ' La fotografía que agregaste antes se queda.',
-		numbers: 'La altura, el ancho y la profundidad deben ser números mayores que cero, como 24 o 24.5.',
+		numbers: 'La altura, el ancho y la profundidad deben ser números mayores que cero, como 24, 24.5 o 24 1/2.',
 		needPhoto: 'Primero agrega una fotografía de la obra.',
 		noPrint: 'No se pudo abrir la ventana de impresión. Descarga el PDF para imprimir tu certificado.',
 		making: 'Haciendo el PDF', noLib: 'El creador de PDF no cargó. Actualiza la página e inténtalo de nuevo.',
@@ -36,7 +36,7 @@
 		unread: 'That file could not be read as a photograph. Try another JPEG or PNG.',
 		fill: 'Fill in ', and: ' and ', names: { work: 'the title', year: 'the year', medium: 'the medium', h: 'the height', w: 'the width', artist: 'your name', date: 'the date' },
 		kept: ' The photograph you added before stays.',
-		numbers: 'Height, width and depth take numbers above zero, like 24 or 24.5.',
+		numbers: 'Height, width and depth take numbers above zero, like 24, 24.5 or 24 1/2.',
 		needPhoto: 'Add a photograph of the work first.',
 		noPrint: 'The print window could not open. Download the PDF to print your certificate.',
 		making: 'Making the PDF', noLib: 'The PDF maker did not load. Refresh the page and try again.',
@@ -83,8 +83,18 @@
 		var el = form.elements[name];
 		return el ? String(el.value || '').trim() : '';
 	}
+	/* (31 Dec 2026) a typed size: 30, 30.5, 30,5, 30 1/2, 30-1/2, 30½ or ½. n is the number, 0 when it is not one; text is how it prints:
+	   just as typed, never rounded. A fraction prints as 30 1/2, and its space never breaks over two lines. */
+	function sizeOf(v) {
+		var t = String(v == null ? '' : v).replace(/[\u00BC-\u00BE\u2150-\u215E]/g, function (c) { return ' ' + c.normalize('NFKD'); })
+			.replace(/\u2044/g, '/').replace(/[\u00A0\u2000-\u200A\u202F]/g, ' ').replace(/[\u2010-\u2015]/g, '-').trim();
+		if (/^\d+([.,]\d+)?$/.test(t)) { return { n: parseFloat(t.replace(',', '.')), text: t }; }
+		var m = /^(?:(\d+)(?:\s+|\s*-\s*))?(\d+)\s*\/\s*(\d+)$/.exec(t);
+		if (!m || !+m[2] || +m[2] >= +m[3]) { return { n: 0, text: t }; }
+		return { n: (+m[1] || 0) + m[2] / m[3], text: (+m[1] ? +m[1] + '\u00A0' : '') + +m[2] + '/' + +m[3] };
+	}
 	function dims(h, w, d, unit) {
-		var p = [h, w, d].filter(function (v) { return v !== '' && v != null; });
+		var p = [h, w, d].filter(function (v) { return v !== '' && v != null; }).map(function (v) { return sizeOf(v).text; });
 		return p.length ? p.join(' × ') + ' ' + (unit === 'cm' ? 'cm' : L.inch) : '';
 	}
 
@@ -176,8 +186,15 @@
 		}
 	});
 	form.addEventListener('change', function (e) {
-		if (e.target && e.target.name === 'unit') { render(); }
+		if (e.target && e.target.name === 'unit') { keypad(); render(); }
 	});
+	/* (31 Dec 2026) inches get the full keyboard: a phone's number pad has no space and no / for 30 1/2 */
+	function keypad() {
+		['h', 'w', 'd'].forEach(function (k) {
+			if (val('unit') === 'cm') { form.elements[k].setAttribute('inputmode', 'decimal'); } else { form.elements[k].removeAttribute('inputmode'); }
+		});
+	}
+	keypad();
 	window.addEventListener('resize', fitPreview);
 
 	/* ---------- Paper size and orientation ---------- */
@@ -244,7 +261,7 @@
 			first.focus({ preventScroll: true });
 			return false;
 		}
-		var bad = ['h', 'w', 'd'].filter(function (k) { return val(k) && (!/^\d+([.,]\d+)?$/.test(val(k)) || !(parseFloat(val(k).replace(',', '.')) > 0)); });
+		var bad = ['h', 'w', 'd'].filter(function (k) { return val(k) && !sizeOf(val(k)).n; });
 		if (bad.length) {
 			bad.forEach(function (k) { form.elements[k].setAttribute('aria-invalid', 'true'); });
 			say(L.numbers);
